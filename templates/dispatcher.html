@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><title>Gotham Dispatcher</title></head>
+<body>
+  <h1>Emergency Reports</h1>
+  <div id="reports">Loading...</div>
+
+<script>
+async function loadReports() {
+  const response = await fetch("/api/reports");
+  const reports = await response.json();
+
+  document.getElementById("reports").innerHTML =
+    reports.length
+      ? reports.map(r =>
+          `<article>
+             <strong>#${r.id} - ${r.type}</strong><br>
+             ${r.description}<br>
+             Location: ${r.location}
+           </article><hr>`
+        ).join("")
+      : "No reports yet.";
+}
+
+loadReports();
+setInterval(loadReports, 3000);
+</script>
+</body>
+</html>

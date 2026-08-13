@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head><title>Gotham Emergency Report</title></head>
+<body>
+  <h1>Report an Emergency</h1>
+  <form id="reportForm">
+    <label>Emergency Type:
+      <select id="type">
+        <option>Fire</option>
+        <option>Police</option>
+        <option>Medical</option>
+      </select>
+    </label><br><br>
+    <label>Description:<br>
+      <textarea id="description" required></textarea>
+    </label><br><br>
+    <label>Location:
+      <input id="location" required>
+    </label><br><br>
+    <button type="submit">Submit Report</button>
+  </form>
+  <p id="message"></p>
+
+<script>
+document.getElementById("reportForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const payload = {
+    type: document.getElementById("type").value,
+    description: document.getElementById("description").value,
+    location: document.getElementById("location").value
+  };
+
+  const response = await fetch("/api/reports", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload)
+  });
+
+  const result = await response.json();
+  document.getElementById("message").textContent =
+    response.ok ? `Report #${result.id} received.` : result.error;
+});
+</script>
+</body>
+</html>
